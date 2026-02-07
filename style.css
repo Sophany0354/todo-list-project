@@ -1,0 +1,147 @@
+body {
+  --color-1: #ffebee;
+  --color-2: white;
+  width: 100vw;
+  height: 100vh;
+  background: conic-gradient(
+    var(--color-1) 0 90deg,
+    var(--color-2) 90deg 180deg,
+    var(--color-1) 180deg 270deg,
+    var(--color-2) 270deg
+  );
+  background-size: 96px 96px;
+  padding-top: 10px;
+}
+body.dark {
+  --color-1: #2b1f24;  
+  --color-2: #1f1a1c;  
+
+  background: conic-gradient(
+    var(--color-1) 0 90deg,
+    var(--color-2) 90deg 180deg,
+    var(--color-1) 180deg 270deg,
+    var(--color-2) 270deg
+  );
+  background-size: 96px 96px;
+}
+
+
+.to-do-list {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 1); 
+  border-radius: 10px;
+  width: 100%;
+  max-width: 540px;
+  background: white;
+  margin: 100px auto 20px;
+  padding: 40px 30px 70px;
+}
+
+.text {
+  font-family: 'Courier New', Courier, monospace;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #edeef0;
+  border-radius: 30px;
+  padding-left: 10px;
+  padding-right: 20px;
+  margin-bottom: 25px;
+}
+
+.put {
+  border: none;
+  flex: 1;
+  outline: none;
+  background: transparent;
+  padding: 10px;
+}
+
+.add {
+  outline: none;
+  border: none;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  padding: 5px 15px;
+  border-radius: 20px;
+  color: palevioletred;
+  background: white;
+  font-weight: bold;
+}
+.darkmode{
+  background-color: whitesmoke;
+  border: solid;
+  border-radius: 20px;
+  padding-left: 10px;
+  padding-right: 10px;
+  cursor: pointer;
+  font-family: 'Courier New', Courier, monospace;
+  margin-left: 225px
+}
+
+ul li {
+  list-style: none; /* Remove the default bullet points*/
+  font-size: 17px;
+  padding: 12px 45px 12px 50px;
+  user-select: none;
+  cursor: pointer;
+  position: relative; /* Necessary because the checkbox and close button are position abosolutely relative to the container */
+  display: flex;
+  align-items: center;
+  min-height: 45px;
+}
+/*This create a empty circle */
+ul li::before {
+  content: '';
+  position: absolute;
+  height: 22px; 
+  width: 22px;  
+  border-radius: 50%;
+  border: 2px solid #555;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%); /*Combine with top 50% this perfectly centers the circle vertically */
+  transition: background 0.2s;
+}
+/*When a list item has the class .checked usually added javascript (Checkmark Tick) */
+ul li.checked::after {
+  content: '';
+  position: absolute;
+  left: 22px;
+  top: 50%;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-60%) rotate(45deg); 
+}
+
+ul li.checked::before {
+  background: #ff5945; 
+  border-color: #ff5945;
+}
+
+ul li.checked {
+  color: #888;
+  text-decoration: line-through;
+}
+
+span.close {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 22px;
+  color: #555;
+  cursor: pointer;
+}
+
+span.close:hover {
+  color: red;
+}
+
+

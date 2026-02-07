@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To Do List App</title>
+  
+
+  
+  <link rel ="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <div class="background">
+    <div class="to-do-list">   
+     
+      <h2 class="text">To-Do List </h2>  
+      <button class="darkmode" onclick="toggleDarkMode()">Dark Mode</button>      
+      <img src="gif2.gif" class="logo"> 
+        <div class="input">
+          <input type="text" id="input-box" placeholder="Add your text" class="put">
+          <button class="add" onclick="addTask()">Add Task</button>
+          <button class="add" onclick="removeTaskById()">Remove Task</button>
+        </div>
+        <ul id="List">
+        </ul>
+     
+    </div>
+  </div>
+  <script src="javascript.js"></script>
+</body>
+</html>
